@@ -1,122 +1,65 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import React, { useState } from 'react';
+import ProgressBar from './components/ProgressBar';
+import IntroScreen from './components/IntroScreen';
+import ChickenRace from './components/ChickenRace';
+import SlotMachine from './components/SlotMachine';
+import BlackjackGame from './components/BlackjackGame';
+import InvitationCard from './components/InvitationCard';
 
 function App() {
-  const [count, setCount] = useState(0)
+  // Stan przechowujący aktualny etap aplikacji:
+  // 0 = Ekran powitalny (Intro)
+  // 1 = Poziom 1: Wyścigi kurczaków
+  // 2 = Poziom 2: Maszyna losująca (Jednoręki bandyta)
+  // 3 = Poziom 3: Blackjack
+  // 4 = Finał: Zaproszenie na studniówkę
+  const [currentStage, setCurrentStage] = useState(0);
+
+  // Funkcja przechodząca do kolejnego etapu i przewijająca stronę do góry
+  function goToNextStage() {
+    setCurrentStage(function (previousStage) {
+      return previousStage + 1;
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // Pomocnicza funkcja wybierająca komponent do wyświetlenia na podstawie etapu
+  function renderCurrentStage() {
+    if (currentStage === 0) {
+      return <IntroScreen onStart={goToNextStage} />;
+    }
+
+    if (currentStage === 1) {
+      return <ChickenRace onComplete={goToNextStage} />;
+    }
+
+    if (currentStage === 2) {
+      return <SlotMachine onComplete={goToNextStage} />;
+    }
+
+    if (currentStage === 3) {
+      return <BlackjackGame onComplete={goToNextStage} />;
+    }
+
+    return <InvitationCard />;
+  }
+
+  // W finale (etap 4) zmieniamy styl tła z ciemnego kasyna na jasną, elegancką kartę
+  let containerClass = 'app-container casino-theme';
+  if (currentStage === 4) {
+    containerClass = 'app-container invitation-theme';
+  }
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+    <div className={containerClass}>
+      {/* Pasek postępu pokazujemy podczas poziomów 1, 2 i 3 */}
+      {currentStage >= 1 && currentStage <= 3 && (
+        <ProgressBar currentLevel={currentStage} totalLevels={3} />
+      )}
 
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+      <main className="main-content">{renderCurrentStage()}</main>
+    </div>
+  );
 }
 
-export default App
+export default App;
