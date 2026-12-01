@@ -12,7 +12,7 @@ function ProgressBar(props) {
   if (currentLevel === 1) {
     levelTitle = 'Wyścigi Kurczaków';
   } else if (currentLevel === 2) {
-    levelTitle = 'Jednoręki Bandyta';
+    levelTitle = 'Maszyna Scamująca';
   } else if (currentLevel === 3) {
     levelTitle = 'Klasyczny Blackjack';
   }

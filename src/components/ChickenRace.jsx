@@ -2,9 +2,9 @@ import React, { useState, useEffect } from 'react';
 
 // Dane startujących kurczaków
 const CHICKENS = [
-  { id: 1, name: 'Turbo Dziób', emoji: '🐓', laneColor: '#e74c3c' },
-  { id: 2, name: 'Kogut Maturzysta', emoji: '🐔', laneColor: '#3498db' },
-  { id: 3, name: 'Złote Pióro', emoji: '🐥', laneColor: '#f1c40f' },
+  { id: 1, name: 'Kogucik', emoji: '🐓', laneColor: '#e74c3c' },
+  { id: 2, name: 'Kura nioska', emoji: '🐔', laneColor: '#3498db' },
+  { id: 3, name: 'Żółty', emoji: '🐥', laneColor: '#f1c40f' },
 ];
 
 // Początkowe pozycje kurczaków na starcie (0%)
@@ -134,7 +134,7 @@ function ChickenRace(props) {
       <p className="stage-subtitle">Próba szczęścia nr 1</p>
       <h2 className="stage-title">Wielkie Wyścigi Kurczaków</h2>
       <p className="stage-instruction">
-        Proszę zaufać swojej nauczycielskiej intuicji, Panie Mateuszu! Proszę
+        Proszę zaufać swojej intuicji, Panie Mateuszu i
         wytypować zwycięzcę, a następnie rozpocząć wyścig.
       </p>
 
@@ -190,7 +190,6 @@ function ChickenRace(props) {
 
           return (
             <div key={chicken.id} className={laneClass}>
-              <span className="lane-label">{chicken.name}</span>
               <div
                 className={runnerClass}
                 style={{ left: visualLeftPercent + '%' }}
@@ -220,8 +219,7 @@ function ChickenRace(props) {
         <div className="result-box result-win">
           <h3>Brawo! Bezbłędny typ!</h3>
           <p>
-            <strong>{getChickenNameById(winnerId)}</strong> pędził jak uczeń na
-            przerwę i zdobył pierwsze miejsce!
+            <strong>{getChickenNameById(winnerId)}</strong> pędził jak Sauron na kontrolę i dorwał grającego ucznia!
           </p>
           <button className="btn-gold" onClick={onComplete}>
             Przejdź do Poziomu 2
@@ -236,7 +234,7 @@ function ChickenRace(props) {
           <p>
             Wygrał <strong>{getChickenNameById(winnerId)}</strong>, a Pan
             postawił na <strong>{getChickenNameById(selectedChickenId)}</strong>.
-            Kasyno wymaga celnego strzału!
+            Prosimy bardziej się postarać!
           </p>
           <button className="btn-outline" onClick={handleResetRace}>
             Spróbuj ponownie

@@ -116,7 +116,7 @@ function SlotMachine(props) {
   return (
     <section className="stage-card">
       <p className="stage-subtitle">Próba szczęścia nr 2</p>
-      <h2 className="stage-title">Jednoręki Bandyta</h2>
+      <h2 className="stage-title">Maszyna Scamująca</h2>
       <p className="stage-instruction">
         Czas sprawdzić szczęście przy automacie! Aby wygrać, proszę trafić{' '}
         <strong>3 takie same symbole w jednym poziomym rzędzie</strong> (górnym,
@@ -158,7 +158,7 @@ function SlotMachine(props) {
       {/* Komunikat po nieudanej próbie */}
       {!hasWon && !isSpinning && attempts > 0 && (
         <p className="slot-hint">
-          Próba nr {attempts} – było bardzo blisko! Proszę zakręcić jeszcze raz.
+          Próba nr {attempts} – niestety nie udało się wygrać! Proszę spróbować jeszcze raz.
         </p>
       )}
 
@@ -180,8 +180,8 @@ function SlotMachine(props) {
         <div className="result-box result-win jackpot-box">
           <h3 className="jackpot-title">JACKPOT!</h3>
           <p>
-            Niesamowite szczęście, Panie Mateuszu! Kasyno oficjalnie przyznaje
-            awans do wielkiego finału gier!
+            Niesamowite szczęście, Panie Mateuszu! Sauron oficjalnie pozwala panu na 
+            awans do wielkiego finału!
           </p>
           <button className="btn-gold" onClick={onComplete}>
             Przejdź do Poziomu 3

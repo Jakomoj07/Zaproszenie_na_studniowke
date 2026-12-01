@@ -1,5 +1,8 @@
 import React, { useState, useRef, useEffect } from 'react';
 
+// TUTAJ WKLEJ SWÓJ LINK Z FORMSPREE:
+const FORMSPREE_URL = 'https://formspree.io/f/mvkaeolp';
+
 // Lista kolorów dla konfetti wyświetlanego po kliknięciu „TAK”
 const CONFETTI_COLORS = [
   '#d4af37',
@@ -30,6 +33,9 @@ function generateConfettiPieces() {
 function InvitationCard() {
   // Czy Pan Mateusz kliknął już „TAK”?
   const [isAccepted, setIsAccepted] = useState(false);
+
+  // Czy trwa właśnie wysyłanie potwierdzenia na e-mail?
+  const [isSending, setIsSending] = useState(false);
 
   // Czy przycisk „NIE” już uciekł ze swojego początkowego miejsca?
   const [hasNoEscaped, setHasNoEscaped] = useState(false);
@@ -110,8 +116,35 @@ function InvitationCard() {
     });
   }
 
-  // Obsługa kliknięcia przycisku „TAK”
-  function handleAccept() {
+  // Obsługa kliknięcia przycisku „TAK” i wysłanie formularza na e-mail
+  async function handleAccept() {
+    if (isSending) {
+      return;
+    }
+
+    setIsSending(true);
+
+    try {
+      await fetch(FORMSPREE_URL, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          gosc: 'SZ.P. Mateusz Wygaś',
+          decyzja: 'TAK – Potwierdzam obecność na Balu Studniówkowym!',
+          probyKliknieciaNie: escapeCount,
+          dataPotwierdzenia: new Date().toLocaleString('pl-PL'),
+        }),
+      });
+    } catch (error) {
+      // Jeśli wystąpi błąd połączenia, zapisujemy go w konsoli,
+      // ale i tak wyświetlamy ekran z podziękowaniem
+      console.error('Błąd podczas wysyłania potwierdzenia:', error);
+    }
+
+    setIsSending(false);
     setIsAccepted(true);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
@@ -186,9 +219,10 @@ function InvitationCard() {
   // Zabawny komunikat pojawiający się, gdy ktoś próbuje kliknąć „NIE”
   let teaseMessage = '';
   if (escapeCount === 1) {
-    teaseMessage = 'Ups! Przycisk „NIE” chyba nie chce współpracować...';
+    teaseMessage =
+      'Zawiedliśmy się na Panu, żeby tak nie przyjść na taką imprezę...';
   } else if (escapeCount === 2) {
-    teaseMessage = 'Sprawny refleks, ale ten przycisk jest szybszy!';
+    teaseMessage = 'Ups, wygląda na to że nie ma Pan za bardzo wyboru...';
   } else if (escapeCount >= 3) {
     teaseMessage =
       'Panie Mateuszu, ten przycisk oficjalnie poszedł na wagary. Zostaje tylko „TAK”!';
@@ -209,7 +243,7 @@ function InvitationCard() {
         <div className="invitation-divider"></div>
 
         <p className="invitation-body">
-          na Bal Studniówkowy klas <strong>5cT, 5eT oraz 5fT</strong>.
+          na Bal Studniówkowy klas <strong>5fT, 5eT oraz 5cT</strong>.
         </p>
 
         <p className="invitation-date">
@@ -223,7 +257,7 @@ function InvitationCard() {
         <div className="invitation-divider"></div>
 
         <p className="invitation-rsvp-deadline">
-          Prosimy o potwierdzenie przybycia do 4 grudnia 2026 roku.
+          Prosimy o potwierdzenie przybycia do 7 grudnia 2026 roku.
         </p>
 
         <p className="invitation-closing">Serdecznie zapraszamy!</p>
@@ -239,8 +273,9 @@ function InvitationCard() {
               type="button"
               className="btn-rsvp-yes"
               onClick={handleAccept}
+              disabled={isSending}
             >
-              TAK
+              {isSending ? 'Wysyłanie...' : 'TAK'}
             </button>
 
             <button

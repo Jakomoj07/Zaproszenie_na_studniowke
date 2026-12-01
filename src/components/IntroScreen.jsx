@@ -64,18 +64,18 @@ function IntroScreen(props) {
         </div>
       </div>
 
-      {/* Płynnie wyłaniająca się wiadomość */}
+      {}
       <div className={contentClass}>
-        <p className="casino-badge">Kasyno Studniówkowe 2027</p>
+        <p className="casino-badge">Studniówka 2027</p>
         <h1 className="intro-heading">
-          Specjalna wiadomość dla Pana Mateusza Wygasia
+          Specjalna wiadomość <br></br>dla Pana Mateusza Wygasia
         </h1>
 
         <p className="intro-description">
           Panie Mateuszu, przygotowaliśmy dla Pana coś wyjątkowego! Jednak jak to
-          w życiu (i na sprawdzianach) bywa – na najważniejsze wiadomości trzeba
+          w życiu bywa – na najważniejsze wiadomości trzeba
           sobie zapracować. Aby odblokować treść zaproszenia, musi Pan przejść{' '}
-          <strong>3 próby szczęścia</strong>.
+          <strong>3 próby swojego szczęścia</strong>.
         </p>
 
         <button className="btn-gold btn-large" onClick={onStart}>
